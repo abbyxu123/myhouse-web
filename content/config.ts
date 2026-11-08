@@ -1,3 +1,3 @@
 export const siteConfig = {
-  origin: "https://techtechtown.top",
+  origin: "https://www.techtechtown.top",
 } as const;
