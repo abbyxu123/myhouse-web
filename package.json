@@ -1,7 +1,7 @@
 {
   "name": "official-company-site",
   "version": "1.0.0",
-  "description": "上海星光引力数字科技有限公司与 Abby 的个人品牌官网。",
+  "description": "上海星光引力数字科技有限公司的创意视觉与 AI 软硬件产品官网。",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "verify": "npm test && npm run lint && npm run build"
   },
   "keywords": [],
   "author": "",
