@@ -76,3 +76,13 @@
 - 提交保持小而清晰，使用 `docs:`、`feat:`、`fix:`、`test:`、`chore:` 等前缀。
 - 不重写已推送历史，不强推，不使用破坏性重置。
 - 新增公开个人内容前先核实；正常代码、文档和已批准素材可以按计划提交。
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
