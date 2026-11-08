@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Starlight Gravity four-point star">
+  <defs>
+    <linearGradient id="pearl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.28" stop-color="#ffdbe8"/>
+      <stop offset="0.55" stop-color="#c8bcff"/>
+      <stop offset="0.78" stop-color="#9beaf0"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="13" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path filter="url(#glow)" fill="url(#pearl)" d="M256 18C271 164 304 224 474 256C304 288 271 348 256 494C241 348 208 288 38 256C208 224 241 164 256 18Z"/>
+</svg>
