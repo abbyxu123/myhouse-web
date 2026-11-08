@@ -16,8 +16,12 @@ export default function HomePage() {
         <div className="hero-section__content">
           <span className="eyebrow">{siteContent.legalName}</span>
           <h1>
-            以创意与技术，
-            <span>构建下一代产品体验</span>
+            <span>以创意与技术，</span>
+            <span>
+              构建下一代
+              <br className="hero-title__mobile-break" />
+              产品体验
+            </span>
           </h1>
           <p>{siteContent.summary}</p>
           <div className="hero-section__actions">

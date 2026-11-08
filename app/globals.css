@@ -251,26 +251,33 @@ a {
 .hero-section__content {
   position: relative;
   z-index: 3;
-  width: min(44rem, calc(100% - 2rem));
+  width: min(52rem, calc(100% - 2rem));
   margin-left: max(1rem, calc((100vw - 1280px) / 2));
   padding-top: 7rem;
 }
 
 .hero-section h1 {
-  max-width: 11ch;
+  max-width: 100%;
   margin: 1rem 0 1.4rem;
-  font-size: clamp(3.4rem, 6vw, 6.8rem);
+  font-size: clamp(3.4rem, 5vw, 5.7rem);
   font-weight: 680;
   letter-spacing: -0.075em;
   line-height: 0.98;
 }
 
-.hero-section h1 span {
+.hero-section h1 > span {
   display: block;
+}
+
+.hero-section h1 > span:last-child {
   margin-top: 0.22em;
   background: linear-gradient(100deg, #fff 5%, #f9dfef 46%, #bdefff 96%);
   background-clip: text;
   color: transparent;
+}
+
+.hero-title__mobile-break {
+  display: none;
 }
 
 .hero-section__content > p {
@@ -278,6 +285,7 @@ a {
   margin: 0;
   color: rgb(255 255 255 / 68%);
   font-size: clamp(1rem, 1.5vw, 1.2rem);
+  overflow-wrap: anywhere;
 }
 
 .hero-section__actions {
@@ -959,7 +967,8 @@ a {
   margin-top: 0;
 }
 
-.not-found-page {
+.not-found-page,
+.error-page {
   display: grid;
   min-height: 100svh;
   place-content: center;
@@ -967,13 +976,15 @@ a {
   text-align: center;
 }
 
-.not-found-page h1 {
+.not-found-page h1,
+.error-page h1 {
   margin: 1rem 0 0;
   font-size: clamp(3rem, 8vw, 7rem);
   letter-spacing: -0.07em;
 }
 
-.not-found-page p {
+.not-found-page p,
+.error-page p {
   color: rgb(255 255 255 / 54%);
 }
 
@@ -997,6 +1008,11 @@ a {
   font-size: clamp(3.2rem, 6.6vw, 7rem);
   letter-spacing: -0.075em;
   line-height: 0.96;
+  text-wrap: balance;
+}
+
+.about-hero h1 {
+  font-size: clamp(3.1rem, 5.5vw, 5.8rem);
 }
 
 .capabilities-hero > div:first-child > p,
@@ -1395,8 +1411,11 @@ a {
   }
 
   .hero-section h1 {
-    max-width: 9ch;
-    font-size: clamp(3rem, 15vw, 4.6rem);
+    font-size: clamp(3rem, 12.5vw, 4.2rem);
+  }
+
+  .hero-title__mobile-break {
+    display: block;
   }
 
   .hero-section__content > .eyebrow {
