@@ -11,6 +11,7 @@ export type SiteContent = PublicationState & {
   legalName: string;
   valueProposition: string;
   summary: string;
+  founderIntegration: string;
 };
 
 export type Capability = PublicationState & {
