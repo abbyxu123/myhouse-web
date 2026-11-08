@@ -442,6 +442,7 @@ a {
   font-weight: 620;
   letter-spacing: -0.06em;
   line-height: 1.05;
+  text-wrap: balance;
 }
 
 .section-heading > p,
