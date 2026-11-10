@@ -7,6 +7,8 @@ test("completes the core company-to-project-to-contact path", async ({ page }) =
   await expect(
     page.getByRole("heading", { name: /以创意与技术/ }),
   ).toBeVisible();
+  await expect(page.getByTestId("hero-poster")).toBeVisible();
+  await expect(page.getByTestId("hero-video")).toBeAttached();
 
   await page.getByRole("link", { name: "查看项目", exact: true }).first().click();
   await expect(page).toHaveURL(/\/projects$/);
@@ -21,6 +23,33 @@ test("completes the core company-to-project-to-contact path", async ({ page }) =
   await page.getByRole("link", { name: "联系合作" }).first().click();
   await expect(page).toHaveURL(/\/contact$/);
   await expect(page.getByText("公开合作方式确认中。")).toBeVisible();
+});
+
+test("opens the shareable founder profile from the homepage", async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 675 });
+  await page.goto("/");
+
+  await page.getByRole("link", { name: /查看个人主页/ }).click();
+  await expect(page).toHaveURL(/\/profile$/);
+  await expect(
+    page.getByRole("heading", {
+      name: "创始人：在产品、创意与技术之间建立完整体验",
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("公开合作方式确认中。")).toBeVisible();
+  await expect(page.getByRole("link", { name: /下载 PDF 简历/ })).toHaveCount(0);
+});
+
+test("exposes the NoonNoon website without replacing the case-study tab", async ({
+  page,
+}) => {
+  await page.goto("/projects/noonnoon-hotel");
+
+  const externalLink = page.getByRole("link", { name: /访问项目网站/ });
+  await expect(externalLink).toHaveAttribute("href", "https://noonnoon.live");
+  await expect(externalLink).toHaveAttribute("target", "_blank");
+  await expect(externalLink).toHaveAttribute("rel", /noopener/);
+  await expect(page).toHaveURL(/\/projects\/noonnoon-hotel$/);
 });
 
 test("works on the vertical touch-screen layout without horizontal overflow", async ({
@@ -54,8 +83,9 @@ test("works on the vertical touch-screen layout without horizontal overflow", as
 
   const mobileNavigation = page.getByRole("navigation", { name: "移动端主导航" });
   await expect(mobileNavigation.getByRole("link", { name: "公司与创始人" })).toBeVisible();
-  await mobileNavigation.getByRole("link", { name: "公司与创始人" }).click();
-  await expect(page).toHaveURL(/\/about$/);
+  await expect(mobileNavigation.getByRole("link", { name: "个人主页" })).toBeVisible();
+  await mobileNavigation.getByRole("link", { name: "个人主页" }).click();
+  await expect(page).toHaveURL(/\/profile$/);
 
   const hasHorizontalOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -67,8 +97,6 @@ test("honors reduced-motion preferences", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
-  const iterationCount = await page
-    .locator(".hero-key-art__ufo")
-    .evaluate((element) => getComputedStyle(element).animationIterationCount);
-  expect(iterationCount).toBe("1");
+  await expect(page.getByTestId("hero-poster")).toBeVisible();
+  await expect(page.getByTestId("hero-video")).toHaveCount(0);
 });
