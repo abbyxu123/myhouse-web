@@ -14,4 +14,17 @@ describe("media registry", () => {
     expect(Object.keys(media)).not.toContain("founderPortrait");
     expect(Object.keys(media)).not.toContain("wechatQrCode");
   });
+
+  it("registers the approved looping hero and its static fallback", () => {
+    expect(media.heroLoop).toMatchObject({
+      src: "/media/brand/hero-loop.m4v",
+      decorative: true,
+      approvedForPublic: true,
+    });
+    expect(media.heroPoster).toMatchObject({
+      src: "/media/brand/hero-poster.jpg",
+      decorative: true,
+      approvedForPublic: true,
+    });
+  });
 });

@@ -10,6 +10,20 @@ const uiPackSource =
   "User-supplied Starlight_Gravity_Web_UI_Modules_COMPLETE_v2 asset pack";
 
 export const media = {
+  heroLoop: {
+    src: "/media/brand/hero-loop.m4v",
+    source: "User-supplied /Users/beibeixv/Desktop/视频.mp4",
+    alt: "",
+    decorative: true,
+    approvedForPublic: true,
+  },
+  heroPoster: {
+    src: "/media/brand/hero-poster.jpg",
+    source: "Poster derived from the user-supplied hero loop",
+    alt: "",
+    decorative: true,
+    approvedForPublic: true,
+  },
   brandStar: {
     src: "/media/brand/star.svg",
     source: uiPackSource,
