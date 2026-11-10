@@ -48,6 +48,7 @@ export const projects: readonly ProjectRecord[] = [
     problem: "个人表达、理解与长期内容容易散落在不同工具和一次性对话中。",
     solution: "通过酒店世界、房间与角色关系，把理解、创作和内容入口组织成可持续扩展的体验。",
     accent: "gold",
+    externalUrl: "https://noonnoon.live",
   },
 ];
 

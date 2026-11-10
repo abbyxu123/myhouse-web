@@ -36,4 +36,16 @@ describe("project routes", () => {
     expect(screen.getByRole("heading", { name: "产品方向" })).toBeInTheDocument();
     expect(screen.getAllByText("概念与原型")).toHaveLength(2);
   });
+
+  it("links the NoonNoon case study to its external project website", async () => {
+    const page = await ProjectDetailPage({
+      params: Promise.resolve({ slug: "noonnoon-hotel" }),
+    });
+    render(page);
+
+    const externalLink = screen.getByRole("link", { name: /访问项目网站/ });
+    expect(externalLink).toHaveAttribute("href", "https://noonnoon.live");
+    expect(externalLink).toHaveAttribute("target", "_blank");
+    expect(externalLink).toHaveAttribute("rel", expect.stringContaining("noopener"));
+  });
 });

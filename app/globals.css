@@ -779,6 +779,10 @@ a {
   z-index: 1;
 }
 
+.project-hero__external {
+  margin-top: 1.25rem;
+}
+
 .back-link {
   display: flex;
   min-height: 2.75rem;

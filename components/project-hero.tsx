@@ -20,6 +20,16 @@ export function ProjectHero({
         <span className="eyebrow">{project.eyebrow}</span>
         <h1>{project.name}</h1>
         <p>{project.summary}</p>
+        {project.externalUrl ? (
+          <a
+            className="button button--ghost project-hero__external"
+            href={project.externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            访问项目网站 <span aria-hidden="true">↗</span>
+          </a>
+        ) : null}
         <div className="project-hero__meta">
           <span>当前阶段</span>
           <strong>{project.stageLabel}</strong>

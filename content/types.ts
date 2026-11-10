@@ -30,6 +30,7 @@ export type ProjectRecord = PublicationState & {
   problem: string;
   solution: string;
   accent: "mint" | "violet" | "gold";
+  externalUrl?: `https://${string}`;
 };
 
 export type FounderRecord = PublicationState & {

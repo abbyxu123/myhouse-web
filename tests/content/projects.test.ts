@@ -15,4 +15,17 @@ describe("project content", () => {
     expect(getProjectBySlug("living-canvas")?.name).toBe("画间");
     expect(getProjectBySlug("unknown")).toBeUndefined();
   });
+
+  it("publishes the external website only for NoonNoon HOTEL", () => {
+    const projectsWithExternalSites = getPublishedProjects().filter(
+      (project) => project.externalUrl,
+    );
+
+    expect(projectsWithExternalSites).toEqual([
+      expect.objectContaining({
+        slug: "noonnoon-hotel",
+        externalUrl: "https://noonnoon.live",
+      }),
+    ]);
+  });
 });
