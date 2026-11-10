@@ -37,6 +37,24 @@ export type FounderRecord = PublicationState & {
   publicName: string | null;
   title: string | null;
   summary: string | null;
+  portraitSrc: `/media/${string}` | null;
+  resumeUrl: `/media/${string}` | null;
+  facts: readonly FounderFact[];
+};
+
+export type FounderFact = PublicationState & {
+  category: "experience" | "education" | "honor" | "skill";
+  title: string;
+  detail: string;
+  period?: string;
+};
+
+export type ProfilePageContent = PublicationState & {
+  title: string;
+  titleLines: readonly string[];
+  summary: string;
+  audienceNote: string;
+  cvPendingNote: string;
 };
 
 export type ContactRecord = PublicationState & {
