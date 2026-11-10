@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import AboutPage from "@/app/about/page";
 import CapabilitiesPage from "@/app/capabilities/page";
 import ContactPage from "@/app/contact/page";
+import { FounderTeaser } from "@/components/founder-teaser";
 
 describe("company pages", () => {
   it("describes creative, AI software, and hardware as one capability system", () => {
@@ -26,6 +27,17 @@ describe("company pages", () => {
       screen.getByRole("heading", { name: "公司方向，与创始人的实践来自同一条路径" }),
     ).toBeInTheDocument();
     expect(screen.queryByText("Alita Xu")).not.toBeInTheDocument();
+    expect(screen.queryByText("徐贝贝")).not.toBeInTheDocument();
+    expect(screen.queryByText("徐圣琦")).not.toBeInTheDocument();
+  });
+
+  it("links the founder summary to a shareable personal profile", () => {
+    render(<FounderTeaser />);
+
+    expect(screen.getByRole("link", { name: /查看个人主页/ })).toHaveAttribute(
+      "href",
+      "/profile",
+    );
     expect(screen.queryByText("徐贝贝")).not.toBeInTheDocument();
     expect(screen.queryByText("徐圣琦")).not.toBeInTheDocument();
   });
