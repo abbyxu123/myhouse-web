@@ -29,6 +29,10 @@ describe("company pages", () => {
     expect(screen.queryByText("Alita Xu")).not.toBeInTheDocument();
     expect(screen.queryByText("徐贝贝")).not.toBeInTheDocument();
     expect(screen.queryByText("徐圣琦")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /查看个人主页/ })).toHaveAttribute(
+      "href",
+      "/profile",
+    );
   });
 
   it("links the founder summary to a shareable personal profile", () => {

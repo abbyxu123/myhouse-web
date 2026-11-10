@@ -13,6 +13,7 @@ describe("public route metadata", () => {
       "https://www.techtechtown.top/projects/living-canvas",
       "https://www.techtechtown.top/projects/noonnoon-hotel",
       "https://www.techtechtown.top/about",
+      "https://www.techtechtown.top/profile",
       "https://www.techtechtown.top/contact",
     ]);
   });

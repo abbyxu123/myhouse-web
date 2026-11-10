@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${siteConfig.origin}/projects`,
     ...projectRoutes,
     `${siteConfig.origin}/about`,
+    `${siteConfig.origin}/profile`,
     `${siteConfig.origin}/contact`,
   ].map((url) => ({ url }));
 }

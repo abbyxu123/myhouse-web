@@ -8,7 +8,14 @@ describe("site shell", () => {
   it("exposes the primary destinations as links", () => {
     render(<SiteHeader />);
 
-    for (const name of ["首页", "能力", "项目", "公司与创始人", "联系合作"]) {
+    for (const name of [
+      "首页",
+      "能力",
+      "项目",
+      "公司与创始人",
+      "个人主页",
+      "联系合作",
+    ]) {
       expect(screen.getAllByRole("link", { name }).length).toBeGreaterThan(0);
     }
   });
@@ -33,5 +40,9 @@ describe("site shell", () => {
     expect(
       screen.getByText("上海星光引力数字科技有限公司"),
     ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "个人主页" })).toHaveAttribute(
+      "href",
+      "/profile",
+    );
   });
 });

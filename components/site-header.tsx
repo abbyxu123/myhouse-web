@@ -8,6 +8,7 @@ const navigationItems = [
   { href: "/capabilities", label: "能力" },
   { href: "/projects", label: "项目" },
   { href: "/about", label: "公司与创始人" },
+  { href: "/profile", label: "个人主页" },
   { href: "/contact", label: "联系合作" },
 ] as const;
 

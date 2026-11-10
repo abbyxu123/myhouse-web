@@ -62,10 +62,15 @@ export default function AboutPage() {
       </section>
 
       <section className="about-next section-shell">
-        <h2>从三个项目开始了解这套方法</h2>
-        <Link className="button button--light" href="/projects">
-          查看项目 <span aria-hidden="true">↗</span>
-        </Link>
+        <h2>从项目与个人主页，了解这套方法怎样进入真实实践</h2>
+        <div className="about-next__actions">
+          <Link className="button button--light" href="/projects">
+            查看项目 <span aria-hidden="true">↗</span>
+          </Link>
+          <Link className="button button--ghost" href="/profile">
+            查看个人主页 <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
       </section>
     </main>
   );
