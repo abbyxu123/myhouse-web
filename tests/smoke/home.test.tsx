@@ -8,10 +8,15 @@ describe("home page", () => {
     render(<HomePage />);
 
     expect(screen.getByText("上海星光引力数字科技有限公司")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "了解我们" })).toHaveAttribute(
+      "href",
+      "/about",
+    );
     expect(screen.getByRole("link", { name: "查看项目" })).toHaveAttribute(
       "href",
       "/projects",
     );
+    expect(screen.getByTestId("hero-poster")).toBeInTheDocument();
   });
 
   it("explains the integrated creative and technology capability", () => {

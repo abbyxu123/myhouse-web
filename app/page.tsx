@@ -6,15 +6,19 @@ import { FounderTeaser } from "@/components/founder-teaser";
 import { HeroMedia } from "@/components/hero-media";
 import { ProjectGrid } from "@/components/project-grid";
 import { SectionHeading } from "@/components/section-heading";
+import { media } from "@/content/media";
 import { siteContent } from "@/content/site";
 
 export default function HomePage() {
   return (
     <main className="home-page">
       <section className="hero-section">
-        <HeroMedia />
+        <HeroMedia
+          videoSrc={media.heroLoop.src}
+          posterSrc={media.heroPoster.src}
+        />
         <div className="hero-section__content">
-          <span className="eyebrow">{siteContent.legalName}</span>
+          <span className="visually-hidden">{siteContent.legalName}</span>
           <h1>
             <span>以创意与技术，</span>
             <span>
@@ -23,19 +27,15 @@ export default function HomePage() {
               产品体验
             </span>
           </h1>
-          <p>{siteContent.summary}</p>
+          <p>{siteContent.heroSummary}</p>
           <div className="hero-section__actions">
-            <Link className="button button--light" href="/projects">
+            <Link className="button button--light" href="/about">
+              了解我们
+            </Link>
+            <Link className="button button--ghost" href="/projects">
               查看项目
             </Link>
-            <Link className="button button--ghost" href="/about">
-              认识我们
-            </Link>
           </div>
-        </div>
-        <div className="hero-section__scroll" aria-hidden="true">
-          <span>SCROLL TO EXPLORE</span>
-          <i />
         </div>
       </section>
 

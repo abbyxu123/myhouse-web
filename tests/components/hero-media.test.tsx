@@ -14,22 +14,48 @@ function mockReducedMotion(matches: boolean) {
   );
 }
 
+function mockSaveData(saveData: boolean) {
+  Object.defineProperty(window.navigator, "connection", {
+    configurable: true,
+    value: {
+      saveData,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    },
+  });
+}
+
 describe("hero media", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
+    Object.defineProperty(window.navigator, "connection", {
+      configurable: true,
+      value: undefined,
+    });
   });
 
-  it("renders the layered key art without requiring a video", () => {
+  it("always renders the approved static poster", () => {
     mockReducedMotion(false);
-    render(<HeroMedia />);
+    mockSaveData(false);
+    render(
+      <HeroMedia
+        videoSrc="/media/brand/hero-loop.m4v"
+        posterSrc="/media/brand/hero-poster.jpg"
+      />,
+    );
 
-    expect(screen.getByTestId("hero-key-art")).toBeInTheDocument();
-    expect(screen.queryByTestId("hero-video")).not.toBeInTheDocument();
+    expect(screen.getByTestId("hero-poster")).toBeInTheDocument();
   });
 
   it("renders a muted looping video when motion is allowed", async () => {
     mockReducedMotion(false);
-    render(<HeroMedia videoSrc="/media/brand/hero-loop.mp4" />);
+    mockSaveData(false);
+    render(
+      <HeroMedia
+        videoSrc="/media/brand/hero-loop.m4v"
+        posterSrc="/media/brand/hero-poster.jpg"
+      />,
+    );
 
     await waitFor(() => {
       expect(screen.getByTestId("hero-video")).toBeInTheDocument();
@@ -39,15 +65,39 @@ describe("hero media", () => {
     expect(video.muted).toBe(true);
     expect(video.loop).toBe(true);
     expect(video.playsInline).toBe(true);
+    expect(video.autoplay).toBe(true);
+    expect(video).toHaveAttribute("poster", "/media/brand/hero-poster.jpg");
   });
 
-  it("keeps the static key art when reduced motion is requested", async () => {
+  it("keeps the static poster when reduced motion is requested", async () => {
     mockReducedMotion(true);
-    render(<HeroMedia videoSrc="/media/brand/hero-loop.mp4" />);
+    mockSaveData(false);
+    render(
+      <HeroMedia
+        videoSrc="/media/brand/hero-loop.m4v"
+        posterSrc="/media/brand/hero-poster.jpg"
+      />,
+    );
 
     await waitFor(() => {
       expect(screen.queryByTestId("hero-video")).not.toBeInTheDocument();
     });
-    expect(screen.getByTestId("hero-key-art")).toBeInTheDocument();
+    expect(screen.getByTestId("hero-poster")).toBeInTheDocument();
+  });
+
+  it("does not load the video when Save-Data is enabled", async () => {
+    mockReducedMotion(false);
+    mockSaveData(true);
+    render(
+      <HeroMedia
+        videoSrc="/media/brand/hero-loop.m4v"
+        posterSrc="/media/brand/hero-poster.jpg"
+      />,
+    );
+
+    await waitFor(() => {
+      expect(screen.queryByTestId("hero-video")).not.toBeInTheDocument();
+    });
+    expect(screen.getByTestId("hero-poster")).toBeInTheDocument();
   });
 });

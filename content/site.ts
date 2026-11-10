@@ -9,6 +9,7 @@ export const siteContent: SiteContent = {
   brandName: "星光引力",
   legalName: "上海星光引力数字科技有限公司",
   valueProposition: "以创意与技术，构建下一代产品体验",
+  heroSummary: "从洞察与产品策划，到软硬件实现与品牌传播",
   summary:
     "把创意视觉、AI 软件体验与智能硬件整合为一套从产品定义到对外表达的能力。",
   founderIntegration:

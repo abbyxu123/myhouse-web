@@ -3,8 +3,6 @@
 import Image from "next/image";
 import { useSyncExternalStore } from "react";
 
-import { media } from "@/content/media";
-
 type NavigatorWithConnection = Navigator & {
   connection?: {
     saveData?: boolean;
@@ -46,8 +44,8 @@ export function HeroMedia({
   videoSrc,
   posterSrc,
 }: Readonly<{
-  videoSrc?: string;
-  posterSrc?: string;
+  videoSrc: string;
+  posterSrc: string;
 }>) {
   const motionAllowed = useSyncExternalStore(
     subscribeToMotionPreferences,
@@ -57,7 +55,16 @@ export function HeroMedia({
 
   return (
     <div className="hero-media" aria-hidden="true">
-      {motionAllowed && videoSrc ? (
+      <Image
+        className="hero-media__poster"
+        data-testid="hero-poster"
+        src={posterSrc}
+        fill
+        sizes="100vw"
+        alt=""
+        priority
+      />
+      {motionAllowed ? (
         <video
           className="hero-media__video"
           data-testid="hero-video"
@@ -67,52 +74,10 @@ export function HeroMedia({
           muted
           loop
           playsInline
+          preload="metadata"
           tabIndex={-1}
         />
       ) : null}
-      <div className="hero-key-art" data-testid="hero-key-art">
-        <div className="hero-key-art__aura" />
-        <Image
-          className="hero-key-art__jellyfish"
-          src={media.brandJellyfish.src}
-          width={520}
-          height={780}
-          alt=""
-          priority
-        />
-        <Image
-          className="hero-key-art__ufo"
-          src={media.brandUfo.src}
-          width={650}
-          height={430}
-          alt=""
-          priority
-        />
-        <Image
-          className="hero-key-art__chip"
-          src={media.aiChip.src}
-          width={620}
-          height={465}
-          alt=""
-          priority
-        />
-        <Image
-          className="hero-key-art__pedestal"
-          src={media.displayPedestal.src}
-          width={900}
-          height={506}
-          alt=""
-          priority
-        />
-        <Image
-          className="hero-key-art__ribbon"
-          src={media.dataRibbon.src}
-          width={1100}
-          height={367}
-          alt=""
-          priority
-        />
-      </div>
     </div>
   );
 }

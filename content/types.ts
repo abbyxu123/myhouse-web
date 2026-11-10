@@ -10,6 +10,7 @@ export type SiteContent = PublicationState & {
   brandName: string;
   legalName: string;
   valueProposition: string;
+  heroSummary: string;
   summary: string;
   founderIntegration: string;
 };
