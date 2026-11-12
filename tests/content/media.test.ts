@@ -1,3 +1,6 @@
+import { statSync } from "node:fs";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { media } from "@/content/media";
@@ -26,5 +29,16 @@ describe("media registry", () => {
       decorative: true,
       approvedForPublic: true,
     });
+  });
+
+  it("keeps the 720p hero near the supplied source quality", () => {
+    const heroPath = join(
+      process.cwd(),
+      "public/media/brand/hero-loop.m4v",
+    );
+    const size = statSync(heroPath).size;
+
+    expect(size).toBeGreaterThan(5_000_000);
+    expect(size).toBeLessThan(8_000_000);
   });
 });

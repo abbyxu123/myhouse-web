@@ -41,10 +41,11 @@ public/media/projects/noonnoon-hotel/hotel-key.webp
 
 - 本地来源：`/Users/beibeixv/Desktop/视频.mp4`
 - 来源大小：约 6.7 MB
+- 来源规格：1280×720、约 5.06 秒、H.264 视频与 AAC 音频，总码率约 11.2 Mbps
 - 公开状态：`approvedForPublic: true`，仅限星光引力官网使用
 - 视频衍生：`public/media/brand/hero-loop.m4v`
-- 处理：使用 macOS `avconvert` 的 720p 网页预设转码，再通过只含视频轨的 AVFoundation composition 移除音轨，并启用网络优化导出
-- 衍生大小：约 2.6 MB
+- 处理：使用 AVFoundation passthrough composition 保留原始 H.264 视频轨，不进行二次转码；移除 AAC 音轨并启用网络优化导出
+- 衍生大小：约 6.6 MB。因源文件仅为 720p，优先保留原始码率，避免在 27 英寸全屏展示时叠加压缩损失
 - 编码轨检查：包含 `vide` / `avc1`，不包含 `soun` / `mp4a`
 - 静态封面：`public/media/brand/hero-poster.jpg`
 - 封面处理：使用 macOS Quick Look 从动态底图生成无文字画面，再以 `sips` 转换为 JPEG，质量 82
