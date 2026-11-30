@@ -11,22 +11,31 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.origin),
   applicationName: "星光引力",
   title: {
-    default: "星光引力 | 创意视觉与 AI 软硬件产品",
+    default: "Starlight Gravity | Creative Technology / 星光引力",
     template: "%s | 星光引力",
   },
   description:
-    "把创意视觉、AI 软件体验与智能硬件整合为一套从产品定义到对外表达的能力。",
+    "A creative technology studio for product strategy, AI experiences, intelligent hardware and visual systems. 星光引力创意科技工作室。",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
-    locale: "zh_CN",
+    locale: "en_US",
+    alternateLocale: ["zh_CN"],
     url: "/",
     siteName: "星光引力",
-    title: "星光引力 | 创意视觉与 AI 软硬件产品",
+    title: "Starlight Gravity | Creative Technology / 星光引力",
     description:
-      "把创意视觉、AI 软件体验与智能硬件整合为一套从产品定义到对外表达的能力。",
+      "Product strategy, AI experiences, intelligent hardware and visual systems.",
+    images: [
+      {
+        url: "/media/brand/hero-poster.jpg",
+        width: 1280,
+        height: 720,
+        alt: "Starlight Gravity creative technology world",
+      },
+    ],
   },
 };
 

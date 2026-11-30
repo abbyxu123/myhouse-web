@@ -4,12 +4,10 @@ import { BrandMark } from "@/components/brand-mark";
 import { MobileMenu } from "@/components/mobile-menu";
 
 const navigationItems = [
-  { href: "/", label: "首页" },
-  { href: "/capabilities", label: "能力" },
-  { href: "/projects", label: "项目" },
-  { href: "/about", label: "公司与创始人" },
-  { href: "/profile", label: "个人主页" },
-  { href: "/contact", label: "联系合作" },
+  { href: "/#capabilities", label: "Capabilities / 能力" },
+  { href: "/#selected-work", label: "Work / 项目" },
+  { href: "/about", label: "About / 公司" },
+  { href: "/contact", label: "Contact / 联系" },
 ] as const;
 
 export function SiteHeader() {

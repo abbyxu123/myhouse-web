@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { metadata } from "@/app/layout";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 
@@ -22,6 +23,23 @@ describe("public route metadata", () => {
     expect(robots()).toMatchObject({
       rules: { userAgent: "*", allow: "/" },
       sitemap: "https://www.techtechtown.top/sitemap.xml",
+    });
+  });
+
+  it("provides a bilingual title and a social sharing image", () => {
+    expect(metadata.title).toMatchObject({
+      default: "Starlight Gravity | Creative Technology / 星光引力",
+    });
+    expect(metadata.description).toContain("product strategy");
+    expect(metadata.openGraph).toMatchObject({
+      locale: "en_US",
+      images: [
+        {
+          url: "/media/brand/hero-poster.jpg",
+          width: 1280,
+          height: 720,
+        },
+      ],
     });
   });
 });

@@ -8,16 +8,18 @@ describe("site shell", () => {
   it("exposes the primary destinations as links", () => {
     render(<SiteHeader />);
 
-    for (const name of [
-      "首页",
-      "能力",
-      "项目",
-      "公司与创始人",
-      "个人主页",
-      "联系合作",
+    for (const [name, href] of [
+      ["Capabilities / 能力", "/#capabilities"],
+      ["Work / 项目", "/#selected-work"],
+      ["About / 公司", "/about"],
+      ["Contact / 联系", "/contact"],
     ]) {
-      expect(screen.getAllByRole("link", { name }).length).toBeGreaterThan(0);
+      const links = screen.getAllByRole("link", { name });
+      expect(links.length).toBeGreaterThan(0);
+      expect(links[0]).toHaveAttribute("href", href);
     }
+
+    expect(screen.queryByRole("link", { name: /个人主页/ })).not.toBeInTheDocument();
   });
 
   it("opens and closes the mobile navigation", () => {
@@ -40,9 +42,10 @@ describe("site shell", () => {
     expect(
       screen.getByText("上海星光引力数字科技有限公司"),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "个人主页" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Work / 项目" })).toHaveAttribute(
       "href",
-      "/profile",
+      "/projects",
     );
+    expect(screen.queryByRole("link", { name: /个人主页/ })).not.toBeInTheDocument();
   });
 });

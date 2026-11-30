@@ -10,10 +10,9 @@ export function SiteFooter() {
         <p>{siteContent.legalName}</p>
       </div>
       <nav aria-label="页脚导航">
-        <Link href="/projects">项目</Link>
-        <Link href="/about">公司与创始人</Link>
-        <Link href="/profile">个人主页</Link>
-        <Link href="/contact">联系合作</Link>
+        <Link href="/projects">Work / 项目</Link>
+        <Link href="/about">About / 公司</Link>
+        <Link href="/contact">Contact / 联系</Link>
       </nav>
       <small>© 2026 Starlight Gravity. All rights reserved.</small>
     </footer>
