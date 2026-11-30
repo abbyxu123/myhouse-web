@@ -14,14 +14,17 @@ type NavigatorWithConnection = Navigator & {
 function subscribeToMotionPreferences(onChange: () => void) {
   if (typeof window.matchMedia !== "function") return () => undefined;
 
-  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const desktopQuery = window.matchMedia("(min-width: 761px)");
   const connection = (navigator as NavigatorWithConnection).connection;
 
-  query.addEventListener?.("change", onChange);
+  motionQuery.addEventListener?.("change", onChange);
+  desktopQuery.addEventListener?.("change", onChange);
   connection?.addEventListener?.("change", onChange);
 
   return () => {
-    query.removeEventListener?.("change", onChange);
+    motionQuery.removeEventListener?.("change", onChange);
+    desktopQuery.removeEventListener?.("change", onChange);
     connection?.removeEventListener?.("change", onChange);
   };
 }
@@ -32,8 +35,9 @@ function getMotionPreference() {
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
+  const desktop = window.matchMedia("(min-width: 761px)").matches;
   const saveData = (navigator as NavigatorWithConnection).connection?.saveData;
-  return !reducedMotion && !saveData;
+  return desktop && !reducedMotion && !saveData;
 }
 
 function getServerMotionPreference() {

@@ -3,14 +3,23 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { HeroMedia } from "@/components/hero-media";
 
-function mockReducedMotion(matches: boolean) {
+function mockMedia({
+  reducedMotion = false,
+  desktop = true,
+}: {
+  reducedMotion?: boolean;
+  desktop?: boolean;
+} = {}) {
   vi.stubGlobal(
     "matchMedia",
-    vi.fn().mockReturnValue({
-      matches,
+    vi.fn().mockImplementation((query: string) => ({
+      matches: query.includes("prefers-reduced-motion")
+        ? reducedMotion
+        : desktop,
+      media: query,
       addEventListener: vi.fn(),
       removeEventListener: vi.fn(),
-    }),
+    })),
   );
 }
 
@@ -35,7 +44,7 @@ describe("hero media", () => {
   });
 
   it("always renders the approved static poster", () => {
-    mockReducedMotion(false);
+    mockMedia();
     mockSaveData(false);
     render(
       <HeroMedia
@@ -48,7 +57,7 @@ describe("hero media", () => {
   });
 
   it("renders a muted looping video when motion is allowed", async () => {
-    mockReducedMotion(false);
+    mockMedia();
     mockSaveData(false);
     render(
       <HeroMedia
@@ -70,7 +79,7 @@ describe("hero media", () => {
   });
 
   it("keeps the static poster when reduced motion is requested", async () => {
-    mockReducedMotion(true);
+    mockMedia({ reducedMotion: true });
     mockSaveData(false);
     render(
       <HeroMedia
@@ -86,8 +95,24 @@ describe("hero media", () => {
   });
 
   it("does not load the video when Save-Data is enabled", async () => {
-    mockReducedMotion(false);
+    mockMedia();
     mockSaveData(true);
+    render(
+      <HeroMedia
+        videoSrc="/media/brand/hero-loop.m4v"
+        posterSrc="/media/brand/hero-poster.jpg"
+      />,
+    );
+
+    await waitFor(() => {
+      expect(screen.queryByTestId("hero-video")).not.toBeInTheDocument();
+    });
+    expect(screen.getByTestId("hero-poster")).toBeInTheDocument();
+  });
+
+  it("keeps mobile poster-first and does not load the hero video", async () => {
+    mockMedia({ desktop: false });
+    mockSaveData(false);
     render(
       <HeroMedia
         videoSrc="/media/brand/hero-loop.m4v"
