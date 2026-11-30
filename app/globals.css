@@ -165,9 +165,6 @@ a {
     gap: clamp(1.5rem, 3vw, 3.1rem);
   }
 
-  body:has(.home-page) .desktop-navigation a:first-child {
-    display: none;
-  }
 }
 
 .site-footer {

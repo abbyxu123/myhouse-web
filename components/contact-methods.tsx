@@ -6,7 +6,9 @@ export function ContactMethods() {
       <div className="contact-methods contact-methods--pending">
         <span>CONTACT DETAILS</span>
         <strong>{contact.note}</strong>
-        <p>本机预览暂不展示未确认的邮箱、微信二维码或其他私人联系方式。</p>
+        <p>
+          Public contact details will appear after final approval. 当前页面不展示未确认的邮箱、微信二维码或其他私人联系方式。
+        </p>
       </div>
     );
   }

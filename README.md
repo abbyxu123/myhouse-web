@@ -4,11 +4,12 @@
 
 ## 当前状态
 
-第一版工程已完成本机预览，尚未部署到正式域名。
+面向活动扫码与国际商务访客的第一期双语保底版已完成本机验证，尚未绑定正式域名。
 
-- 流动式首页：以已确认海报构图和静音循环视频为主视觉，串联整合能力、项目、方法、公司与创始人、个人主页与联系入口。
+- 双语编辑式首页：先说明公司定位，再串联四项能力、三个项目、创始人方法与联系入口。
+- 桌面端在允许动态且未开启省流量时播放静音循环视频；手机端、减少动态与 Save-Data 模式只加载静态主视觉。
 - 独立项目页：nunu 幸运食物决策机、画间 Living Canvas、心象大酒店。
-- 独立公司页、能力页、个人主页与联系页，支持深层链接；心象大酒店详情页可继续前往 [noonnoon.live](https://noonnoon.live)。
+- 独立公司页、能力页、个人主页与联系页仍保留深层链接；未完成公开审批的个人主页不进入第一期主导航。心象大酒店详情页可继续前往 [noonnoon.live](https://noonnoon.live)。
 - 桌面横屏、竖屏触摸屏、键盘操作和减少动态模式已纳入自动测试。
 - 项目文案均采用已核实的中性表达，未公开虚构客户、荣誉、成果或个人身份。
 
@@ -32,9 +33,9 @@ npm run build
 npm run test:e2e
 ```
 
-`npm run test:e2e` 使用本机 Chrome，验证公司到项目再到联系的完整路径、个人主页入口、NoonNoon 外部网址、1200×675 横屏、675×1200 竖屏、横向溢出与减少动态模式。
+`npm run test:e2e` 使用本机 Chrome，验证公司到项目再到联系的完整路径、公开信息安全、NoonNoon 外部网址、1200×675 横屏、675×1200 竖屏、横向溢出与减少动态模式。
 
-首页在允许动态且未开启省流量时加载静音、行内播放、无限循环的视频；减少动态、Save-Data 或视频不可用时保留静态封面。标题、说明、导航与按钮始终是可读取、可操作的 HTML，而不是烤进视频。
+首页标题、说明、导航与按钮始终是可读取、可操作的 HTML，而不是烤进视频。
 
 ## 公开内容与素材
 
@@ -55,12 +56,14 @@ npm run test:e2e
 
 ## 发布
 
-正式主域名预计使用 `www.techtechtown.top`，根域名转向 `www`。发布前仍需本人确认创始人公开姓名及证书姓名关系、正式头像、CV 事实、邮箱或工作微信二维码，以及可下载简历 PDF；未确认内容当前不会渲染。完整要求见 [部署前检查清单](docs/DEPLOYMENT_CHECKLIST.md)。
+正式主域名预计使用 `www.techtechtown.top`，根域名转向 `www`。当前版本可以先生成 Vercel Preview；正式绑定域名前仍需本人确认创始人公开姓名及证书姓名关系、正式头像、CV 事实、邮箱或工作微信二维码，以及可下载简历 PDF。未确认内容当前不会渲染。完整要求见 [部署前检查清单](docs/DEPLOYMENT_CHECKLIST.md)。
 
 ## 文档
 
 - [正式官网设计方案](docs/plans/2026-11-06-starlight-gravity-official-site-design.md)
 - [实施计划](docs/plans/2026-11-06-starlight-gravity-official-site-implementation.md)
+- [双语保底版设计方案](docs/plans/2026-12-01-starlight-launch-site-design.md)
+- [双语保底版实施计划](docs/plans/2026-12-01-starlight-launch-site-implementation.md)
 - [内容与素材规范](docs/CONTENT_AND_ASSET_GUIDE.md)
 - [AI 与开发协作规则](AGENTS.md)
 

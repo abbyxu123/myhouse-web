@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 
 type NavigatorWithConnection = Navigator & {
   connection?: {
@@ -40,10 +40,6 @@ function getMotionPreference() {
   return desktop && !reducedMotion && !saveData;
 }
 
-function getServerMotionPreference() {
-  return false;
-}
-
 export function HeroMedia({
   videoSrc,
   posterSrc,
@@ -51,11 +47,16 @@ export function HeroMedia({
   videoSrc: string;
   posterSrc: string;
 }>) {
-  const motionAllowed = useSyncExternalStore(
-    subscribeToMotionPreferences,
-    getMotionPreference,
-    getServerMotionPreference,
-  );
+  const [motionAllowed, setMotionAllowed] = useState(false);
+
+  useEffect(() => {
+    const updateMotionPreference = () => {
+      setMotionAllowed(getMotionPreference());
+    };
+
+    updateMotionPreference();
+    return subscribeToMotionPreferences(updateMotionPreference);
+  }, []);
 
   return (
     <div className="hero-media" aria-hidden="true">
