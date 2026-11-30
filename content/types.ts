@@ -63,3 +63,38 @@ export type ContactRecord = PublicationState & {
   phone: null;
   note: string;
 };
+
+export type BilingualCopy = {
+  en: string;
+  zh: string;
+};
+
+export type LaunchCapability = {
+  id: "strategy" | "ai-experience" | "hardware" | "visual-brand";
+  title: BilingualCopy;
+  description: BilingualCopy;
+};
+
+export type LaunchContent = PublicationState & {
+  brandName: BilingualCopy;
+  hero: {
+    eyebrow: string;
+    title: BilingualCopy;
+    summary: BilingualCopy;
+    primaryAction: BilingualCopy;
+    secondaryAction: BilingualCopy;
+  };
+  capabilities: readonly LaunchCapability[];
+  projectIds: readonly ProjectRecord["id"][];
+  founder: {
+    eyebrow: string;
+    title: BilingualCopy;
+    summary: BilingualCopy;
+  };
+  contact: {
+    eyebrow: string;
+    title: BilingualCopy;
+    summary: BilingualCopy;
+    action: BilingualCopy;
+  };
+};
