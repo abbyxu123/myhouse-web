@@ -1,104 +1,78 @@
 import Link from "next/link";
 
-import { CapabilityGrid } from "@/components/capability-grid";
-import { ContactCta } from "@/components/contact-cta";
-import { FounderTeaser } from "@/components/founder-teaser";
 import { HeroMedia } from "@/components/hero-media";
+import { LaunchCapabilities } from "@/components/launch-capabilities";
+import { LaunchContact } from "@/components/launch-contact";
+import { LaunchFounder } from "@/components/launch-founder";
 import { ProjectGrid } from "@/components/project-grid";
-import { SectionHeading } from "@/components/section-heading";
+import { launchContent } from "@/content/launch";
 import { media } from "@/content/media";
 import { siteContent } from "@/content/site";
 
 export default function HomePage() {
   return (
-    <main className="home-page">
-      <section className="hero-section">
+    <main className="home-page launch-page">
+      <section className="hero-section launch-hero">
         <HeroMedia
           videoSrc={media.heroLoop.src}
           posterSrc={media.heroPoster.src}
         />
-        <div className="hero-section__content">
+        <div className="hero-section__content launch-hero__content">
           <span className="visually-hidden">{siteContent.legalName}</span>
-          <h1>
-            <span>以创意与技术，</span>
-            <span>
-              构建下一代
-              <br className="hero-title__mobile-break" />
-              产品体验
-            </span>
-          </h1>
-          <p>{siteContent.heroSummary}</p>
+          <p className="eyebrow launch-hero__eyebrow">
+            {launchContent.hero.eyebrow}
+          </p>
+          <h1>{launchContent.hero.title.en}</h1>
+          <p className="launch-hero__title-zh" lang="zh-CN">
+            {launchContent.hero.title.zh}
+          </p>
+          <div className="launch-hero__summary">
+            <p>{launchContent.hero.summary.en}</p>
+            <p lang="zh-CN">{launchContent.hero.summary.zh}</p>
+          </div>
           <div className="hero-section__actions">
-            <Link className="button button--light" href="/about">
-              了解我们
+            <Link className="button button--light" href="#selected-work">
+              {launchContent.hero.primaryAction.en}
+              <span lang="zh-CN">{launchContent.hero.primaryAction.zh}</span>
             </Link>
-            <Link className="button button--ghost" href="/projects">
-              查看项目
+            <Link className="button button--ghost" href="#contact">
+              {launchContent.hero.secondaryAction.en}
+              <span lang="zh-CN">{launchContent.hero.secondaryAction.zh}</span>
             </Link>
           </div>
         </div>
+        <div className="launch-hero__rail" aria-hidden="true">
+          <span>SHANGHAI</span>
+          <span>GLOBAL COLLABORATION</span>
+          <span>CREATIVE × TECHNOLOGY</span>
+        </div>
       </section>
 
-      <section className="capabilities-section section-shell" id="capabilities">
-        <SectionHeading
-          eyebrow="ONE INTEGRATED SYSTEM"
-          title="创意不是装饰，技术不止功能"
-          description="从视觉与叙事开始，以 AI 软件和智能硬件完成体验，再用产品策略让每一部分指向同一个目标。"
-        />
-        <CapabilityGrid />
-      </section>
+      <LaunchCapabilities />
 
-      <section className="projects-section section-shell">
+      <section
+        className="projects-section launch-projects section-shell"
+        id="selected-work"
+      >
         <div className="projects-section__heading">
-          <SectionHeading
-            eyebrow="SELECTED PROJECTS"
-            title={
-              <>
-                三个项目，三种
-                <br />
-                走向真实产品的路径
-              </>
-            }
-          />
+          <div className="launch-section-heading">
+            <p className="eyebrow">SELECTED WORK / 代表项目</p>
+            <h2>
+              Ideas become products
+              <br />
+              through different paths.
+            </h2>
+            <p lang="zh-CN">让创意通过不同路径，成为可以体验的真实产品。</p>
+          </div>
           <Link className="text-link" href="/projects">
-            查看全部项目 <span aria-hidden="true">↗</span>
+            All projects / 全部项目 <span aria-hidden="true">↗</span>
           </Link>
         </div>
         <ProjectGrid />
       </section>
 
-      <section className="method-section section-shell">
-        <SectionHeading
-          eyebrow="FROM IDEA TO EXPERIENCE"
-          title="从模糊问题，到完整体验"
-          description="不把策略、视觉、软件和硬件拆成彼此无关的交付物，而是围绕同一个产品定义协同推进。"
-        />
-        <ol className="method-steps">
-          <li>
-            <span>01</span>
-            <h3>看清问题</h3>
-            <p>理解用户、场景与真实限制。</p>
-          </li>
-          <li>
-            <span>02</span>
-            <h3>定义体验</h3>
-            <p>建立产品逻辑、角色和视觉语言。</p>
-          </li>
-          <li>
-            <span>03</span>
-            <h3>连接软硬件</h3>
-            <p>让 AI、界面、内容与设备协同。</p>
-          </li>
-          <li>
-            <span>04</span>
-            <h3>形成表达</h3>
-            <p>把产品价值转化为可理解的品牌叙事。</p>
-          </li>
-        </ol>
-      </section>
-
-      <FounderTeaser />
-      <ContactCta />
+      <LaunchFounder />
+      <LaunchContact />
     </main>
   );
 }

@@ -4,32 +4,29 @@ import { describe, expect, it } from "vitest";
 import HomePage from "@/app/page";
 
 describe("home page", () => {
-  it("renders the company name and primary project link", () => {
+  it("renders the company identity and launch actions", () => {
     render(<HomePage />);
 
     expect(screen.getByText("上海星光引力数字科技有限公司")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "了解我们" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Selected Work/ })).toHaveAttribute(
       "href",
-      "/about",
+      "#selected-work",
     );
-    expect(screen.getByRole("link", { name: "查看项目" })).toHaveAttribute(
-      "href",
-      "/projects",
-    );
+    expect(
+      screen.getByRole("link", { name: /Start a Conversation/ }),
+    ).toHaveAttribute("href", "#contact");
     expect(screen.getByTestId("hero-poster")).toBeInTheDocument();
   });
 
-  it("explains the integrated creative and technology capability", () => {
+  it("explains the integrated creative and technology practice", () => {
     render(<HomePage />);
 
     expect(
-      screen.getByRole("heading", { name: "创意不是装饰，技术不止功能" }),
+      screen.getByRole("heading", { name: /One integrated practice/ }),
     ).toBeInTheDocument();
-    expect(screen.getByText("创意视觉", { selector: "h3" })).toBeInTheDocument();
-    expect(
-      screen.getByText("AI 软件与产品体验", { selector: "h3" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("智能硬件", { selector: "h3" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Product Strategy" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "AI Experiences" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Intelligent Hardware" })).toBeInTheDocument();
   });
 
   it("links to all three featured projects", () => {
@@ -53,7 +50,9 @@ describe("home page", () => {
     render(<HomePage />);
 
     expect(
-      screen.getByRole("heading", { name: "一个人的跨界实践，成为一家公司的能力结构" }),
+      screen.getByRole("heading", {
+        name: "One practice across design, product and technology.",
+      }),
     ).toBeInTheDocument();
   });
 });
