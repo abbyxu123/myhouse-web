@@ -10,7 +10,8 @@
 - [x] 未确认的姓名、邮箱、微信、电话、头像、CV 事实与荣誉未进入第一期首页和主导航。
 - [x] 桌面动态视频、手机静态海报、减少动态与 Save-Data 降级均有自动测试。
 - [x] 本次候选版已通过 44 项单元／路由测试、代码规范检查、生产构建与 5 项浏览器端到端测试。
-- [ ] Vercel Preview URL 待创建并记录。
+- [x] 候选分支 `codex/official-company-site-impl` 已推送至 GitHub（提交 `7d26fc0`）。
+- [ ] Vercel Preview URL 待创建并记录。当前 Vercel 连接器可读取账号，但创建项目返回 403；官方 CLI 备用路径无法连接 Vercel API。白天可在 Vercel 控制台导入 `abbyxu123/myhouse-web`，选择该候选分支创建 Preview。
 - [ ] 正式域名绑定仍受下方公开信息审批约束。
 
 ## 一、需要本人确认的公开信息
